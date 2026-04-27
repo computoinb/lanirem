@@ -1,0 +1,3 @@
+User-agent: *
+
+Sitemap: http://www.lanirem.inb.unam.mx/sitemap.xml

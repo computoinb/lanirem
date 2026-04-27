@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>1 | Lanirem</title>
+    <link>http://www.lanirem.inb.unam.mx/publication-type/1/</link>
+      <atom:link href="http://www.lanirem.inb.unam.mx/publication-type/1/index.xml" rel="self" type="application/rss+xml" />
+    <description>1</description>
+    <generator>Wowchemy (https://wowchemy.com)</generator><language>es-mx</language><copyright>© Lanirem</copyright><lastBuildDate>Mon, 01 Apr 2019 00:00:00 +0000</lastBuildDate>
+    <image>
+      <url>http://www.lanirem.inb.unam.mx/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_512x512_fill_lanczos_center_3.png</url>
+      <title>1</title>
+      <link>http://www.lanirem.inb.unam.mx/publication-type/1/</link>
+    </image>
+    
+    <item>
+      <title>Cuda Parallelization of Commit Framework for Efficient Microstructure-Informed Tractography</title>
+      <link>http://www.lanirem.inb.unam.mx/publication/hernandez-gutierrez-ramirez-manzanares-marroquin-ocampo-pineda-daducci-2019/</link>
+      <pubDate>Mon, 01 Apr 2019 00:00:00 +0000</pubDate>
+      <guid>http://www.lanirem.inb.unam.mx/publication/hernandez-gutierrez-ramirez-manzanares-marroquin-ocampo-pineda-daducci-2019/</guid>
+      <description></description>
+    </item>
+    
+  </channel>
+</rss>

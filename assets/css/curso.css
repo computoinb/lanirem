@@ -1,0 +1,126 @@
+.banner-style-three .banner-carousel .slide-item {
+    padding: 300px 0px 230px 0px;
+}
+.owl-stage-outer{
+    height: 800px;
+}
+.banner-carousel .slide-item .image-layer {
+    animation: 20s doc infinite alternate-reverse;
+}
+.banner-style-three{
+    margin-top: -15%;
+}
+.main-header.style-five .logo-box:before{
+    background: transparent;
+}
+.main-header.style-five .logo-box, .main-header.style-five .header-upper{
+    background: transparent;
+    box-shadow: 0 0px 0px 0px rgb(0 0 0 / 10%);
+}
+.main-header.style-five .main-menu .navigation > li > a, .main-header.style-five .header-top .top-right li a{
+    color: #fff;
+}
+.main-header.style-five .header-top i, .main-header.style-five .main-menu .navigation > li > a:after{
+    color: #fff;
+}
+.main-header.style-five .header-upper .main-menu .navigation > li.current, .main-header.style-five .header-upper .main-menu .navigation > li:hover{
+    background: rgba(255, 255, 255, .25);
+}
+.main-menu{
+    float: right;
+}
+.intro-section .inner-box:before{
+    width: 100%;
+}
+.intro-section .inner-box{
+    padding: 5% 5%;
+}
+.research-details{
+    padding-top: 40px;
+}
+.research-details-content .upper-box .info-list li{
+    width: 33%;
+}
+.research-details-content .upper-box .info-list2 li{
+    width: 100%;
+}
+.research-details-content .upper-box .info-list{
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+.listcheck{
+    margin-bottom: 20px;
+}
+.listcheck li{
+    list-style-image: url('../images/check.png');
+}
+.menu-area .mobile-nav-toggler .icon-bar{
+    background-color: #fff;
+}
+.listanumero span{
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 100%;
+    background: #002B7A;
+    color: #fff;
+    text-align: center;
+    line-height: 2;
+    left: 0px;
+    position: absolute;
+}
+.listanumero p{
+    padding-left: 40px;
+    margin-bottom: 20px;
+}
+.parrafo p{
+    margin-bottom: 20px;
+}
+.sede p{
+    margin-bottom: 20px;
+}
+h2{
+    font-size: 3em;
+}
+h3{
+    font-size: 2em;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+p{
+    font-size: 1em;
+}
+h4{
+    margin-bottom: 10px;
+}
+.inner-box{
+    box-shadow: rgb(0 0 0 / 7%) 0px 1px 1px, rgb(0 0 0 / 7%) 0px 2px 2px, rgb(0 0 0 / 7%) 0px 4px 4px, rgb(0 0 0 / 7%) 0px 8px 8px, rgb(0 0 0 / 7%) 0px 16px 16px;
+    border-radius: 10px;
+}
+@keyframes doc {
+    0% {
+      background-position: left;
+    }
+    100% {
+        background-position: right;
+    }}
+    @media only screen and (min-width: 320px) and (max-width: 767px){
+        .research-details{
+            padding-top: 0px;
+        }
+        .upper-box{
+            padding-left: 5%;
+        }
+        .research-details-content .upper-box .info-list li{
+    width: 100%;
+}
+        .banner-style-three{
+    margin-top: -60%;
+}
+.banner-style-three .banner-carousel .slide-item {
+    padding: 250px 0px 230px 0px;
+}
+.banner-carousel .slide-item .image-layer {
+    animation: 20s doc infinite alternate-reverse;
+}
+    }

@@ -1,0 +1,2454 @@
+<!DOCTYPE html><html lang="es-mx" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.0.0-beta.2 for Hugo" />
+  
+
+  
+
+  
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Luis Concha" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Task-free functional connectivity in animal models provides an experimental framework to examine connectivity phenomena under controlled conditions and allows for comparisons with data modalities collected under invasive or terminal procedures. Currently, animal acquisitions are performed with varying protocols and analyses that hamper result comparison and integration. Here we introduce StandardRat, a consensus rat functional magnetic resonance imaging acquisition protocol tested across 20 centers. To develop this protocol with optimized acquisition and processing parameters, we initially aggregated 65 functional imaging datasets acquired from rats across 46 centers. We developed a reproducible pipeline for analyzing rat data acquired with diverse protocols and determined experimental and processing parameters associated with the robust detection of functional connectivity across centers. We show that the standardized protocol enhances biologically plausible functional connectivity patterns relative to previous acquisitions. The protocol and processing pipeline described here is openly shared with the neuroimaging community to promote interoperability and cooperation toward tackling the most important challenges in neuroscience." />
+
+  
+  <link rel="alternate" hreflang="es-mx" href="http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#3f51b5" />
+  
+
+  
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" integrity="sha256-Vzbj7sDDS/woiFS3uNKo8eIuni59rjyNGtXfstRzStA=" crossorigin="anonymous" media="print" onload="this.media='all'">
+
+    
+    
+    
+      
+    
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.2.2/lazysizes.min.js" integrity="sha512-TmDwFLhg3UA4ZG0Eb4MIyT1O1Mb+Oww5kFG0uHqXsdbyZz9DcvYQhKpGgNkamAI6h2lGGZq2X8ftOJvF/XjTUg==" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+        
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/blog/css/wowchemy.deb60fc64d1e94c308cfba50174456a4.css" />
+
+  
+
+
+
+  
+
+  
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/" />
+
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Lanirem" />
+  <meta property="og:url" content="http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/" />
+  <meta property="og:title" content="A Consensus Protocol for Functional Connectivity Analysis in the Rat Brain | Lanirem" />
+  <meta property="og:description" content="Task-free functional connectivity in animal models provides an experimental framework to examine connectivity phenomena under controlled conditions and allows for comparisons with data modalities collected under invasive or terminal procedures. Currently, animal acquisitions are performed with varying protocols and analyses that hamper result comparison and integration. Here we introduce StandardRat, a consensus rat functional magnetic resonance imaging acquisition protocol tested across 20 centers. To develop this protocol with optimized acquisition and processing parameters, we initially aggregated 65 functional imaging datasets acquired from rats across 46 centers. We developed a reproducible pipeline for analyzing rat data acquired with diverse protocols and determined experimental and processing parameters associated with the robust detection of functional connectivity across centers. We show that the standardized protocol enhances biologically plausible functional connectivity patterns relative to previous acquisitions. The protocol and processing pipeline described here is openly shared with the neuroimaging community to promote interoperability and cooperation toward tackling the most important challenges in neuroscience." /><meta property="og:image" content="http://www.lanirem.inb.unam.mx/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="http://www.lanirem.inb.unam.mx/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="es-mx" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2024-01-10T00:49:44&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2024-01-09T18:49:44-06:00">
+  
+
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/"
+  },
+  "headline": "A Consensus Protocol for Functional Connectivity Analysis in the Rat Brain",
+  
+  "datePublished": "2024-01-10T00:49:44Z",
+  "dateModified": "2024-01-09T18:49:44-06:00",
+  
+  "author": {
+    "@type": "Person",
+    "name": "Joanes Grandjean"
+  },
+  
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lanirem",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "http://www.lanirem.inb.unam.mx/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_192x192_fill_lanczos_center_3.png"
+    }
+  },
+  "description": "Task-free functional connectivity in animal models provides an experimental framework to examine connectivity phenomena under controlled conditions and allows for comparisons with data modalities collected under invasive or terminal procedures. Currently, animal acquisitions are performed with varying protocols and analyses that hamper result comparison and integration. Here we introduce StandardRat, a consensus rat functional magnetic resonance imaging acquisition protocol tested across 20 centers. To develop this protocol with optimized acquisition and processing parameters, we initially aggregated 65 functional imaging datasets acquired from rats across 46 centers. We developed a reproducible pipeline for analyzing rat data acquired with diverse protocols and determined experimental and processing parameters associated with the robust detection of functional connectivity across centers. We show that the standardized protocol enhances biologically plausible functional connectivity patterns relative to previous acquisitions. The protocol and processing pipeline described here is openly shared with the neuroimaging community to promote interoperability and cooperation toward tackling the most important challenges in neuroscience."
+}
+</script>
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+  <title>A Consensus Protocol for Functional Connectivity Analysis in the Rat Brain | Lanirem</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper  ">
+
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/blog/js/wowchemy-init.min.9c17bbaf6095c7cf26bf998a18b34289.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Buscar</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Cerrar"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Buscar..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Buscar...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Lanirem</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar" aria-expanded="false" aria-label="Barra de navegación">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Lanirem</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-end" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/publication"><span>Publicaciones</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Buscar"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+
+
+
+<div class="pub">
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+<div class="article-container pt-3">
+  <h1>A Consensus Protocol for Functional Connectivity Analysis in the Rat Brain</h1>
+
+  
+
+  
+    
+
+
+<div class="article-metadata">
+
+  
+  
+  
+  
+  <div>
+    
+
+  <span >
+      <a href="/blog/author/joanes-grandjean/">Joanes Grandjean</a></span>, <span >
+      <a href="/blog/author/gabriel-desrosiers-gregoire/">Gabriel Desrosiers-Gregoire</a></span>, <span >
+      <a href="/blog/author/cynthia-anckaerts/">Cynthia Anckaerts</a></span>, <span >
+      <a href="/blog/author/diego-angeles-valdez/">Diego Angeles-Valdez</a></span>, <span >
+      <a href="/blog/author/fadi-ayad/">Fadi Ayad</a></span>, <span >
+      <a href="/blog/author/david-a.-barriere/">David A. Barrière</a></span>, <span >
+      <a href="/blog/author/ines-blockx/">Ines Blockx</a></span>, <span >
+      <a href="/blog/author/aleksandra-bortel/">Aleksandra Bortel</a></span>, <span >
+      <a href="/blog/author/margaret-broadwater/">Margaret Broadwater</a></span>, <span >
+      <a href="/blog/author/beatriz-m.-cardoso/">Beatriz M. Cardoso</a></span>, <span >
+      <a href="/blog/author/marina-celestine/">Marina Célestine</a></span>, <span >
+      <a href="/blog/author/jorge-e.-chavez-negrete/">Jorge E. Chavez-Negrete</a></span>, <span >
+      <a href="/blog/author/sangcheon-choi/">Sangcheon Choi</a></span>, <span >
+      <a href="/blog/author/emma-christiaen/">Emma Christiaen</a></span>, <span >
+      <a href="/blog/author/perrin-clavijo/">Perrin Clavijo</a></span>, <span >
+      <a href="/blog/author/luis-colon-perez/">Luis Colon-Perez</a></span>, <span >
+      <a href="/blog/author/samuel-cramer/">Samuel Cramer</a></span>, <span >
+      <a href="/blog/author/tolomeo-daniele/">Tolomeo Daniele</a></span>, <span >
+      <a href="/blog/author/elaine-dempsey/">Elaine Dempsey</a></span>, <span >
+      <a href="/blog/author/yujian-diao/">Yujian Diao</a></span>, <span >
+      <a href="/blog/author/arno-doelemeyer/">Arno Doelemeyer</a></span>, <span >
+      <a href="/blog/author/david-dopfel/">David Dopfel</a></span>, <span >
+      <a href="/blog/author/lenka-dvorakova/">Lenka Dvořáková</a></span>, <span >
+      <a href="/blog/author/claudia-falfan-melgoza/">Claudia Falfán-Melgoza</a></span>, <span >
+      <a href="/blog/author/francisca-f.-fernandes/">Francisca F. Fernandes</a></span>, <span >
+      <a href="/blog/author/caitlin-f.-fowler/">Caitlin F. Fowler</a></span>, <span >
+      <a href="/blog/author/antonio-fuentes-ibanez/">Antonio Fuentes-Ibañez</a></span>, <span >
+      <a href="/blog/author/clement-m.-garin/">Clément M. Garin</a></span>, <span >
+      <a href="/blog/author/eveline-gelderman/">Eveline Gelderman</a></span>, <span >
+      <a href="/blog/author/carla-e.-m.-golden/">Carla E. M. Golden</a></span>, <span >
+      <a href="/blog/author/chao-c.-g.-guo/">Chao C. G. Guo</a></span>, <span >
+      <a href="/blog/author/marloes-j.-a.-g.-henckens/">Marloes J. A. G. Henckens</a></span>, <span >
+      <a href="/blog/author/lauren-a.-hennessy/">Lauren A. Hennessy</a></span>, <span >
+      <a href="/blog/author/peter-herman/">Peter Herman</a></span>, <span >
+      <a href="/blog/author/nita-hofwijks/">Nita Hofwijks</a></span>, <span >
+      <a href="/blog/author/corey-horien/">Corey Horien</a></span>, <span >
+      <a href="/blog/author/tudor-m.-ionescu/">Tudor M. Ionescu</a></span>, <span >
+      <a href="/blog/author/jolyon-jones/">Jolyon Jones</a></span>, <span >
+      <a href="/blog/author/johannes-kaesser/">Johannes Kaesser</a></span>, <span >
+      <a href="/blog/author/eugene-kim/">Eugene Kim</a></span>, <span >
+      <a href="/blog/author/henriette-lambers/">Henriette Lambers</a></span>, <span >
+      <a href="/blog/author/alberto-lazari/">Alberto Lazari</a></span>, <span >
+      <a href="/blog/author/sung-ho-lee/">Sung-Ho Lee</a></span>, <span >
+      <a href="/blog/author/amanda-lillywhite/">Amanda Lillywhite</a></span>, <span >
+      <a href="/blog/author/yikang-liu/">Yikang Liu</a></span>, <span >
+      <a href="/blog/author/yanyan-y.-liu/">Yanyan Y. Liu</a></span>, <span >
+      <a href="/blog/author/alejandra-lopez-castro/">Alejandra López -Castro</a></span>, <span >
+      <a href="/blog/author/xavier-lopez-gil/">Xavier López-Gil</a></span>, <span >
+      <a href="/blog/author/zilu-ma/">Zilu Ma</a></span>, <span >
+      <a href="/blog/author/eilidh-macnicol/">Eilidh MacNicol</a></span>, <span >
+      <a href="/blog/author/dan-madularu/">Dan Madularu</a></span>, <span >
+      <a href="/blog/author/francesca-mandino/">Francesca Mandino</a></span>, <span >
+      <a href="/blog/author/sabina-marciano/">Sabina Marciano</a></span>, <span >
+      <a href="/blog/author/matthew-j.-mcauslan/">Matthew J. McAuslan</a></span>, <span >
+      <a href="/blog/author/patrick-mccunn/">Patrick McCunn</a></span>, <span >
+      <a href="/blog/author/alison-mcintosh/">Alison McIntosh</a></span>, <span >
+      <a href="/blog/author/xianzong-meng/">Xianzong Meng</a></span>, <span >
+      <a href="/blog/author/lisa-meyer-baese/">Lisa Meyer-Baese</a></span>, <span >
+      <a href="/blog/author/stephan-missault/">Stephan Missault</a></span>, <span >
+      <a href="/blog/author/federico-moro/">Federico Moro</a></span>, <span >
+      <a href="/blog/author/daphne-m.-p.-naessens/">Daphne M. P. Naessens</a></span>, <span >
+      <a href="/blog/author/laura-j.-nava-gomez/">Laura J. Nava-Gomez</a></span>, <span >
+      <a href="/blog/author/hiroi-nonaka/">Hiroi Nonaka</a></span>, <span >
+      <a href="/blog/author/juan-j.-ortiz/">Juan J. Ortiz</a></span>, <span >
+      <a href="/blog/author/jaakko-paasonen/">Jaakko Paasonen</a></span>, <span >
+      <a href="/blog/author/lore-m.-peeters/">Lore M. Peeters</a></span>, <span >
+      <a href="/blog/author/mickael-pereira/">Mickaël Pereira</a></span>, <span >
+      <a href="/blog/author/pablo-d.-perez/">Pablo D. Perez</a></span>, <span >
+      <a href="/blog/author/marjory-pompilus/">Marjory Pompilus</a></span>, <span >
+      <a href="/blog/author/malcolm-prior/">Malcolm Prior</a></span>, <span >
+      <a href="/blog/author/rustam-rakhmatullin/">Rustam Rakhmatullin</a></span>, <span >
+      <a href="/blog/author/henning-m.-reimann/">Henning M. Reimann</a></span>, <span >
+      <a href="/blog/author/jonathan-reinwald/">Jonathan Reinwald</a></span>, <span >
+      <a href="/blog/author/rodrigo-triana-del-rio/">Rodrigo Triana Del Rio</a></span>, <span >
+      <a href="/blog/author/alejandro-rivera-olvera/">Alejandro Rivera-Olvera</a></span>, <span >
+      <a href="/blog/author/daniel-ruiz-perez/">Daniel Ruiz-Pérez</a></span>, <span >
+      <a href="/blog/author/gabriele-russo/">Gabriele Russo</a></span>, <span >
+      <a href="/blog/author/tobias-j.-rutten/">Tobias J. Rutten</a></span>, <span >
+      <a href="/blog/author/rie-ryoke/">Rie Ryoke</a></span>, <span >
+      <a href="/blog/author/markus-sack/">Markus Sack</a></span>, <span >
+      <a href="/blog/author/piergiorgio-salvan/">Piergiorgio Salvan</a></span>, <span >
+      <a href="/blog/author/basavaraju-g.-sanganahalli/">Basavaraju G. Sanganahalli</a></span>, <span >
+      <a href="/blog/author/aileen-schroeter/">Aileen Schroeter</a></span>, <span >
+      <a href="/blog/author/bhedita-j.-seewoo/">Bhedita J. Seewoo</a></span>, <span >
+      <a href="/blog/author/erwan-selingue/">Erwan Selingue</a></span>, <span >
+      <a href="/blog/author/aline-seuwen/">Aline Seuwen</a></span>, <span >
+      <a href="/blog/author/bowen-shi/">Bowen Shi</a></span>, <span >
+      <a href="/blog/author/nikoloz-sirmpilatze/">Nikoloz Sirmpilatze</a></span>, <span >
+      <a href="/blog/author/joanna-a.-b.-smith/">Joanna A. B. Smith</a></span>, <span >
+      <a href="/blog/author/corrie-smith/">Corrie Smith</a></span>, <span >
+      <a href="/blog/author/filip-sobczak/">Filip Sobczak</a></span>, <span >
+      <a href="/blog/author/petteri-j.-stenroos/">Petteri J. Stenroos</a></span>, <span >
+      <a href="/blog/author/milou-straathof/">Milou Straathof</a></span>, <span >
+      <a href="/blog/author/sandra-strobelt/">Sandra Strobelt</a></span>, <span >
+      <a href="/blog/author/akira-sumiyoshi/">Akira Sumiyoshi</a></span>, <span >
+      <a href="/blog/author/kengo-takahashi/">Kengo Takahashi</a></span>, <span >
+      <a href="/blog/author/maria-e.-torres-garcia/">Maria E. Torres-García</a></span>, <span >
+      <a href="/blog/author/raul-tudela/">Raul Tudela</a></span>, <span >
+      <a href="/blog/author/monica-van-den-berg/">Monica van den Berg</a></span>, <span >
+      <a href="/blog/author/kajo-van-der-marel/">Kajo van der Marel</a></span>, <span >
+      <a href="/blog/author/aran-t.-b.-van-hout/">Aran T. B. van Hout</a></span>, <span >
+      <a href="/blog/author/roberta-vertullo/">Roberta Vertullo</a></span>, <span >
+      <a href="/blog/author/benjamin-vidal/">Benjamin Vidal</a></span>, <span >
+      <a href="/blog/author/roel-m.-vrooman/">Roël M. Vrooman</a></span>, <span >
+      <a href="/blog/author/victora-x.-wang/">Victora X. Wang</a></span>, <span >
+      <a href="/blog/author/isabel-wank/">Isabel Wank</a></span>, <span >
+      <a href="/blog/author/david-j.-g.-watson/">David J. G. Watson</a></span>, <span >
+      <a href="/blog/author/ting-yin/">Ting Yin</a></span>, <span >
+      <a href="/blog/author/yongzhi-zhang/">Yongzhi Zhang</a></span>, <span >
+      <a href="/blog/author/stefan-zurbruegg/">Stefan Zurbruegg</a></span>, <span >
+      <a href="/blog/author/sophie-achard/">Sophie Achard</a></span>, <span >
+      <a href="/blog/author/sarael-alcauter/">Sarael Alcauter</a></span>, <span >
+      <a href="/blog/author/dorothee-p.-auer/">Dorothee P. Auer</a></span>, <span >
+      <a href="/blog/author/emmanuel-l.-barbier/">Emmanuel L. Barbier</a></span>, <span >
+      <a href="/blog/author/jurgen-baudewig/">Jürgen Baudewig</a></span>, <span >
+      <a href="/blog/author/christian-f.-beckmann/">Christian F. Beckmann</a></span>, <span >
+      <a href="/blog/author/nicolau-beckmann/">Nicolau Beckmann</a></span>, <span >
+      <a href="/blog/author/guillaume-j.-p.-c.-becq/">Guillaume J. P. C. Becq</a></span>, <span >
+      <a href="/blog/author/erwin-l.-a.-blezer/">Erwin L. A. Blezer</a></span>, <span >
+      <a href="/blog/author/radu-bolbos/">Radu Bolbos</a></span>, <span >
+      <a href="/blog/author/susann-boretius/">Susann Boretius</a></span>, <span >
+      <a href="/blog/author/sandrine-bouvard/">Sandrine Bouvard</a></span>, <span >
+      <a href="/blog/author/eike-budinger/">Eike Budinger</a></span>, <span >
+      <a href="/blog/author/joseph-d.-buxbaum/">Joseph D. Buxbaum</a></span>, <span >
+      <a href="/blog/author/diana-cash/">Diana Cash</a></span>, <span >
+      <a href="/blog/author/victoria-chapman/">Victoria Chapman</a></span>, <span >
+      <a href="/blog/author/kai-hsiang-chuang/">Kai-Hsiang Chuang</a></span>, <span >
+      <a href="/blog/author/luisa-ciobanu/">Luisa Ciobanu</a></span>, <span >
+      <a href="/blog/author/bram-f.-coolen/">Bram F. Coolen</a></span>, <span >
+      <a href="/blog/author/jeffrey-w.-dalley/">Jeffrey W. Dalley</a></span>, <span >
+      <a href="/blog/author/marc-dhenain/">Marc Dhenain</a></span>, <span >
+      <a href="/blog/author/rick-m.-dijkhuizen/">Rick M. Dijkhuizen</a></span>, <span >
+      <a href="/blog/author/oscar-esteban/">Oscar Esteban</a></span>, <span >
+      <a href="/blog/author/cornelius-faber/">Cornelius Faber</a></span>, <span >
+      <a href="/blog/author/marcelo-febo/">Marcelo Febo</a></span>, <span >
+      <a href="/blog/author/kirk-w.-feindel/">Kirk W. Feindel</a></span>, <span >
+      <a href="/blog/author/gianluigi-forloni/">Gianluigi Forloni</a></span>, <span >
+      <a href="/blog/author/jeremie-fouquet/">Jérémie Fouquet</a></span>, <span >
+      <a href="/blog/author/eduardo-a.-garza-villarreal/">Eduardo A. Garza-Villarreal</a></span>, <span >
+      <a href="/blog/author/natalia-gass/">Natalia Gass</a></span>, <span >
+      <a href="/blog/author/jeffrey-c.-glennon/">Jeffrey C. Glennon</a></span>, <span >
+      <a href="/blog/author/alessandro-gozzi/">Alessandro Gozzi</a></span>, <span >
+      <a href="/blog/author/olli-grohn/">Olli Gröhn</a></span>, <span >
+      <a href="/blog/author/andrew-harkin/">Andrew Harkin</a></span>, <span >
+      <a href="/blog/author/arend-heerschap/">Arend Heerschap</a></span>, <span >
+      <a href="/blog/author/xavier-helluy/">Xavier Helluy</a></span>, <span >
+      <a href="/blog/author/kristina-herfert/">Kristina Herfert</a></span>, <span >
+      <a href="/blog/author/arnd-heuser/">Arnd Heuser</a></span>, <span >
+      <a href="/blog/author/judith-r.-homberg/">Judith R. Homberg</a></span>, <span >
+      <a href="/blog/author/danielle-j.-houwing/">Danielle J. Houwing</a></span>, <span >
+      <a href="/blog/author/fahmeed-hyder/">Fahmeed Hyder</a></span>, <span >
+      <a href="/blog/author/giovanna-diletta-ielacqua/">Giovanna Diletta Ielacqua</a></span>, <span >
+      <a href="/blog/author/ileana-o.-jelescu/">Ileana O. Jelescu</a></span>, <span >
+      <a href="/blog/author/heidi-johansen-berg/">Heidi Johansen-Berg</a></span>, <span >
+      <a href="/blog/author/gen-kaneko/">Gen Kaneko</a></span>, <span >
+      <a href="/blog/author/ryuta-kawashima/">Ryuta Kawashima</a></span>, <span >
+      <a href="/blog/author/shella-d.-keilholz/">Shella D. Keilholz</a></span>, <span >
+      <a href="/blog/author/georgios-a.-keliris/">Georgios A. Keliris</a></span>, <span >
+      <a href="/blog/author/clare-kelly/">Clare Kelly</a></span>, <span >
+      <a href="/blog/author/christian-kerskens/">Christian Kerskens</a></span>, <span >
+      <a href="/blog/author/jibran-y.-khokhar/">Jibran Y. Khokhar</a></span>, <span >
+      <a href="/blog/author/peter-c.-kind/">Peter C. Kind</a></span>, <span >
+      <a href="/blog/author/jean-baptiste-langlois/">Jean-Baptiste Langlois</a></span>, <span >
+      <a href="/blog/author/jason-p.-lerch/">Jason P. Lerch</a></span>, <span >
+      <a href="/blog/author/monica-a.-lopez-hidalgo/">Monica A. López-Hidalgo</a></span>, <span >
+      <a href="/blog/author/denise-manahan-vaughan/">Denise Manahan-Vaughan</a></span>, <span >
+      <a href="/blog/author/fabien-marchand/">Fabien Marchand</a></span>, <span >
+      <a href="/blog/author/rogier-b.-mars/">Rogier B. Mars</a></span>, <span >
+      <a href="/blog/author/gerardo-marsella/">Gerardo Marsella</a></span>, <span >
+      <a href="/blog/author/edoardo-micotti/">Edoardo Micotti</a></span>, <span >
+      <a href="/blog/author/emma-munoz-moreno/">Emma Muñoz-Moreno</a></span>, <span >
+      <a href="/blog/author/jamie-near/">Jamie Near</a></span>, <span >
+      <a href="/blog/author/thoralf-niendorf/">Thoralf Niendorf</a></span>, <span >
+      <a href="/blog/author/willem-m.-otte/">Willem M. Otte</a></span>, <span >
+      <a href="/blog/author/patricia-pais-roldan/">Patricia Pais-Roldán</a></span>, <span >
+      <a href="/blog/author/wen-ju-pan/">Wen-Ju Pan</a></span>, <span >
+      <a href="/blog/author/roberto-a.-prado-alcala/">Roberto A. Prado-Alcalá</a></span>, <span >
+      <a href="/blog/author/gina-l.-quirarte/">Gina L. Quirarte</a></span>, <span >
+      <a href="/blog/author/jennifer-rodger/">Jennifer Rodger</a></span>, <span >
+      <a href="/blog/author/tim-rosenow/">Tim Rosenow</a></span>, <span >
+      <a href="/blog/author/cassandra-sampaio-baptista/">Cassandra Sampaio-Baptista</a></span>, <span >
+      <a href="/blog/author/alexander-sartorius/">Alexander Sartorius</a></span>, <span >
+      <a href="/blog/author/stephen-j.-sawiak/">Stephen J. Sawiak</a></span>, <span >
+      <a href="/blog/author/tom-w.-j.-scheenen/">Tom W. J. Scheenen</a></span>, <span >
+      <a href="/blog/author/noam-shemesh/">Noam Shemesh</a></span>, <span >
+      <a href="/blog/author/yen-yu-ian-shih/">Yen-Yu Ian Shih</a></span>, <span >
+      <a href="/blog/author/amir-shmuel/">Amir Shmuel</a></span>, <span >
+      <a href="/blog/author/guadalupe-soria/">Guadalupe Soria</a></span>, <span >
+      <a href="/blog/author/ron-stoop/">Ron Stoop</a></span>, <span >
+      <a href="/blog/author/garth-j.-thompson/">Garth J. Thompson</a></span>, <span >
+      <a href="/blog/author/sally-m.-till/">Sally M. Till</a></span>, <span >
+      <a href="/blog/author/nick-todd/">Nick Todd</a></span>, <span >
+      <a href="/blog/author/annemie-van-der-linden/">Annemie Van Der Linden</a></span>, <span >
+      <a href="/blog/author/annette-van-der-toorn/">Annette van der Toorn</a></span>, <span >
+      <a href="/blog/author/geralda-a.-f.-van-tilborg/">Geralda A. F. van Tilborg</a></span>, <span >
+      <a href="/blog/author/christian-vanhove/">Christian Vanhove</a></span>, <span >
+      <a href="/blog/author/andor-veltien/">Andor Veltien</a></span>, <span >
+      <a href="/blog/author/marleen-verhoye/">Marleen Verhoye</a></span>, <span >
+      <a href="/blog/author/lydia-wachsmuth/">Lydia Wachsmuth</a></span>, <span >
+      <a href="/blog/author/wolfgang-weber-fahr/">Wolfgang Weber-Fahr</a></span>, <span >
+      <a href="/blog/author/patricia-wenk/">Patricia Wenk</a></span>, <span >
+      <a href="/blog/author/xin-yu/">Xin Yu</a></span>, <span >
+      <a href="/blog/author/valerio-zerbi/">Valerio Zerbi</a></span>, <span >
+      <a href="/blog/author/nanyin-zhang/">Nanyin Zhang</a></span>, <span >
+      <a href="/blog/author/baogui-b.-zhang/">Baogui B. Zhang</a></span>, <span >
+      <a href="/blog/author/luc-zimmer/">Luc Zimmer</a></span>, <span >
+      <a href="/blog/author/gabriel-a.-devenyi/">Gabriel A. Devenyi</a></span>, <span >
+      <a href="/blog/author/m.-mallar-chakravarty/">M. Mallar Chakravarty</a></span>, <span >
+      <a href="/blog/author/andreas-hess/">Andreas Hess</a></span>
+  </div>
+  
+  
+
+  
+  <span class="article-date">
+    
+    
+      
+    
+    April 2023
+  </span>
+  
+
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+</div>
+
+    
+
+
+
+
+<div class="btn-links mb-3">
+  
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<a href="#" class="btn btn-outline-primary btn-page-header js-cite-modal"
+        data-filename="/blog/publication/grandjean-consensus-protocol-functional-2023/cite.bib">
+  Citar
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a class="btn btn-outline-primary btn-page-header" href="https://doi.org/10.1038/s41593-023-01286-8" target="_blank" rel="noopener">
+  DOI
+</a>
+
+
+
+</div>
+
+
+  
+</div>
+
+
+
+  <div class="article-container">
+
+    
+    <h3>Resumen</h3>
+    <p class="pub-abstract">Task-free functional connectivity in animal models provides an experimental framework to examine connectivity phenomena under controlled conditions and allows for comparisons with data modalities collected under invasive or terminal procedures. Currently, animal acquisitions are performed with varying protocols and analyses that hamper result comparison and integration. Here we introduce StandardRat, a consensus rat functional magnetic resonance imaging acquisition protocol tested across 20 centers. To develop this protocol with optimized acquisition and processing parameters, we initially aggregated 65 functional imaging datasets acquired from rats across 46 centers. We developed a reproducible pipeline for analyzing rat data acquired with diverse protocols and determined experimental and processing parameters associated with the robust detection of functional connectivity across centers. We show that the standardized protocol enhances biologically plausible functional connectivity patterns relative to previous acquisitions. The protocol and processing pipeline described here is openly shared with the neuroimaging community to promote interoperability and cooperation toward tackling the most important challenges in neuroscience.</p>
+    
+
+    
+    
+    <div class="row">
+      <div class="col-md-1"></div>
+      <div class="col-md-10">
+        <div class="row">
+          <div class="col-12 col-md-3 pub-row-heading">Tipo</div>
+          <div class="col-12 col-md-9">
+            <a href="/blog/publication/#2">
+              Artículo de revista
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-1"></div>
+    </div>
+    <div class="d-md-none space-below"></div>
+    
+
+    
+    <div class="row">
+      <div class="col-md-1"></div>
+      <div class="col-md-10">
+        <div class="row">
+          <div class="col-12 col-md-3 pub-row-heading">Publicación</div>
+          <div class="col-12 col-md-9"><em>Nature Neuroscience</em></div>
+        </div>
+      </div>
+      <div class="col-md-1"></div>
+    </div>
+    <div class="d-md-none space-below"></div>
+    
+
+    <div class="space-below"></div>
+
+    <div class="article-style"></div>
+
+    
+
+
+
+
+<div class="article-tags">
+  
+  <a class="badge badge-light" href="/tag/databases/">Databases</a>
+  
+  <a class="badge badge-light" href="/tag/neural-circuits/">Neural circuits</a>
+  
+</div>
+
+
+
+<div class="share-box" aria-hidden="true">
+  <ul class="share">
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="https://twitter.com/intent/tweet?url=http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/&amp;text=A%20Consensus%20Protocol%20for%20Functional%20Connectivity%20Analysis%20in%20the%20Rat%20Brain" target="_blank" rel="noopener" class="share-btn-twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="https://www.facebook.com/sharer.php?u=http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/&amp;t=A%20Consensus%20Protocol%20for%20Functional%20Connectivity%20Analysis%20in%20the%20Rat%20Brain" target="_blank" rel="noopener" class="share-btn-facebook">
+          <i class="fab fa-facebook"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="mailto:?subject=A%20Consensus%20Protocol%20for%20Functional%20Connectivity%20Analysis%20in%20the%20Rat%20Brain&amp;body=http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/" target="_blank" rel="noopener" class="share-btn-email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="https://www.linkedin.com/shareArticle?url=http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/&amp;title=A%20Consensus%20Protocol%20for%20Functional%20Connectivity%20Analysis%20in%20the%20Rat%20Brain" target="_blank" rel="noopener" class="share-btn-linkedin">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="whatsapp://send?text=A%20Consensus%20Protocol%20for%20Functional%20Connectivity%20Analysis%20in%20the%20Rat%20Brain%20http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/" target="_blank" rel="noopener" class="share-btn-whatsapp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="https://service.weibo.com/share/share.php?url=http://www.lanirem.inb.unam.mx/blog/publication/grandjean-consensus-protocol-functional-2023/&amp;title=A%20Consensus%20Protocol%20for%20Functional%20Connectivity%20Analysis%20in%20the%20Rat%20Brain" target="_blank" rel="noopener" class="share-btn-weibo">
+          <i class="fab fa-weibo"></i>
+        </a>
+      </li>
+    
+  </ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <div class="article-widget content-widget-hr">
+    <h3>Relacionado</h3>
+    <ul>
+      
+      <li><a href="/blog/publication/balducci-behavioral-brain-imaging-2022/">A Behavioral and Brain Imaging Dataset with Focus on Emotion Regulation of Women with Fibromyalgia</a></li>
+      
+    </ul>
+  </div>
+  
+
+
+
+
+
+  </div>
+</div>
+  </div>
+
+  <div class="page-footer">
+    
+    
+    <div class="container">
+      <footer class="site-footer">
+  
+
+  <p class="powered-by">
+    © Lanirem
+  </p>
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    
+    
+    Published with
+    <a href="https://wowchemy.com/?utm_campaign=poweredby" target="_blank" rel="noopener">Wowchemy</a>  —
+    the free, <a href="https://github.com/wowchemy/wowchemy-hugo-modules" target="_blank" rel="noopener">
+    open source</a> website builder that empowers creators.
+    
+  </p>
+</footer>
+
+    </div>
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Citar</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copiar
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Descargar
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js" integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    <script src="/blog/js/_vendor/bootstrap.bundle.min.985585c354af7ef84e54cbf4016d1d64.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="..../es/js/wowchemy.min.4caa948011428b0f65f72ddf90e9ec0c.js"></script>
+
+    
+
+
+
+
+
+
+</body>
+</html>

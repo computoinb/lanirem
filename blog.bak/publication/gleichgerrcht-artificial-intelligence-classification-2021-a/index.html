@@ -1,0 +1,1453 @@
+<!DOCTYPE html><html lang="es-mx" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.0.0-beta.2 for Hugo" />
+  
+
+  
+
+  
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Luis Concha" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Artificial intelligence has recently gained popularity across different medical fields to aid in the detection of diseases based on pathology samples or medical imaging findings. Brain magnetic resonance imaging (MRI) is a key assessment tool for patients with temporal lobe epilepsy (TLE). The role of machine learning and artificial intelligence to increase detection of brain abnormalities in TLE remains inconclusive. We used support vector machine (SV) and deep learning (DL) models based on region of interest (ROI-based) structural (n~=~336) and diffusion (n~=~863) brain MRI data from patients with TLE with (\&#34;lesional\&#34;) and without (\&#34;non-lesional\&#34;) radiographic features suggestive of underlying hippocampal sclerosis from the multinational (multi-center) ENIGMA-Epilepsy consortium. Our data showed that models to identify TLE performed better or similar (68-75%) compared to models to lateralize the side of TLE (56-73%, except structural-based) based on diffusion data with the opposite pattern seen for structural data (67-75% to diagnose vs. 83% to lateralize). In other aspects, structural and diffusion-based models showed similar classification accuracies. Our classification models for patients with hippocampal sclerosis were more accurate (68-76%) than models that stratified non-lesional patients (53-62%). Overall, SV and DL models performed similarly with several instances in which SV mildly outperformed DL. We discuss the relative performance of these models with ROI-level data and the implications for future applications of machine learning and artificial intelligence in epilepsy care." />
+
+  
+  <link rel="alternate" hreflang="es-mx" href="http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#3f51b5" />
+  
+
+  
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" integrity="sha256-Vzbj7sDDS/woiFS3uNKo8eIuni59rjyNGtXfstRzStA=" crossorigin="anonymous" media="print" onload="this.media='all'">
+
+    
+    
+    
+      
+    
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.2.2/lazysizes.min.js" integrity="sha512-TmDwFLhg3UA4ZG0Eb4MIyT1O1Mb+Oww5kFG0uHqXsdbyZz9DcvYQhKpGgNkamAI6h2lGGZq2X8ftOJvF/XjTUg==" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+        
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/blog/css/wowchemy.deb60fc64d1e94c308cfba50174456a4.css" />
+
+  
+
+
+
+  
+
+  
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/" />
+
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Lanirem" />
+  <meta property="og:url" content="http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/" />
+  <meta property="og:title" content="Artificial Intelligence for Classification of Temporal Lobe Epilepsy with ROI-Level MRI Data: A Worldwide ENIGMA-Epilepsy Study | Lanirem" />
+  <meta property="og:description" content="Artificial intelligence has recently gained popularity across different medical fields to aid in the detection of diseases based on pathology samples or medical imaging findings. Brain magnetic resonance imaging (MRI) is a key assessment tool for patients with temporal lobe epilepsy (TLE). The role of machine learning and artificial intelligence to increase detection of brain abnormalities in TLE remains inconclusive. We used support vector machine (SV) and deep learning (DL) models based on region of interest (ROI-based) structural (n~=~336) and diffusion (n~=~863) brain MRI data from patients with TLE with (\&#34;lesional\&#34;) and without (\&#34;non-lesional\&#34;) radiographic features suggestive of underlying hippocampal sclerosis from the multinational (multi-center) ENIGMA-Epilepsy consortium. Our data showed that models to identify TLE performed better or similar (68-75%) compared to models to lateralize the side of TLE (56-73%, except structural-based) based on diffusion data with the opposite pattern seen for structural data (67-75% to diagnose vs. 83% to lateralize). In other aspects, structural and diffusion-based models showed similar classification accuracies. Our classification models for patients with hippocampal sclerosis were more accurate (68-76%) than models that stratified non-lesional patients (53-62%). Overall, SV and DL models performed similarly with several instances in which SV mildly outperformed DL. We discuss the relative performance of these models with ROI-level data and the implications for future applications of machine learning and artificial intelligence in epilepsy care." /><meta property="og:image" content="http://www.lanirem.inb.unam.mx/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="http://www.lanirem.inb.unam.mx/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="es-mx" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2021-09-25T00:45:21&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2021-09-24T19:45:21-05:00">
+  
+
+  
+
+
+    
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/"
+  },
+  "headline": "Artificial Intelligence for Classification of Temporal Lobe Epilepsy with ROI-Level MRI Data: A Worldwide ENIGMA-Epilepsy Study",
+  
+  "datePublished": "2021-09-25T00:45:21Z",
+  "dateModified": "2021-09-24T19:45:21-05:00",
+  
+  "author": {
+    "@type": "Person",
+    "name": "Ezequiel Gleichgerrcht"
+  },
+  
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lanirem",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "http://www.lanirem.inb.unam.mx/images/icon_hu9b45e6bcc86b764536e41ac887c9ae5d_37163_192x192_fill_lanczos_center_3.png"
+    }
+  },
+  "description": "Artificial intelligence has recently gained popularity across different medical fields to aid in the detection of diseases based on pathology samples or medical imaging findings. Brain magnetic resonance imaging (MRI) is a key assessment tool for patients with temporal lobe epilepsy (TLE). The role of machine learning and artificial intelligence to increase detection of brain abnormalities in TLE remains inconclusive. We used support vector machine (SV) and deep learning (DL) models based on region of interest (ROI-based) structural (n~=~336) and diffusion (n~=~863) brain MRI data from patients with TLE with (\\\"lesional\\\") and without (\\\"non-lesional\\\") radiographic features suggestive of underlying hippocampal sclerosis from the multinational (multi-center) ENIGMA-Epilepsy consortium. Our data showed that models to identify TLE performed better or similar (68-75%) compared to models to lateralize the side of TLE (56-73%, except structural-based) based on diffusion data with the opposite pattern seen for structural data (67-75% to diagnose vs. 83% to lateralize). In other aspects, structural and diffusion-based models showed similar classification accuracies. Our classification models for patients with hippocampal sclerosis were more accurate (68-76%) than models that stratified non-lesional patients (53-62%). Overall, SV and DL models performed similarly with several instances in which SV mildly outperformed DL. We discuss the relative performance of these models with ROI-level data and the implications for future applications of machine learning and artificial intelligence in epilepsy care."
+}
+</script>
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+  <title>Artificial Intelligence for Classification of Temporal Lobe Epilepsy with ROI-Level MRI Data: A Worldwide ENIGMA-Epilepsy Study | Lanirem</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper  ">
+
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/blog/js/wowchemy-init.min.9c17bbaf6095c7cf26bf998a18b34289.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Buscar</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Cerrar"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Buscar..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Buscar...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Lanirem</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar" aria-expanded="false" aria-label="Barra de navegación">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Lanirem</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-end" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/publication"><span>Publicaciones</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Buscar"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+
+
+
+<div class="pub">
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+<div class="article-container pt-3">
+  <h1>Artificial Intelligence for Classification of Temporal Lobe Epilepsy with ROI-Level MRI Data: A Worldwide ENIGMA-Epilepsy Study</h1>
+
+  
+
+  
+    
+
+
+<div class="article-metadata">
+
+  
+  
+  
+  
+  <div>
+    
+
+  <span >
+      <a href="/blog/author/ezequiel-gleichgerrcht/">Ezequiel Gleichgerrcht</a></span>, <span >
+      <a href="/blog/author/brent-c.-munsell/">Brent C. Munsell</a></span>, <span >
+      <a href="/blog/author/saud-alhusaini/">Saud Alhusaini</a></span>, <span >
+      <a href="/blog/author/marina-k.-m.-alvim/">Marina K. M. Alvim</a></span>, <span >
+      <a href="/blog/author/nuria-bargallo/">Nuria Bargallo</a></span>, <span >
+      <a href="/blog/author/benjamin-bender/">Benjamin Bender</a></span>, <span >
+      <a href="/blog/author/andrea-bernasconi/">Andrea Bernasconi</a></span>, <span >
+      <a href="/blog/author/neda-bernasconi/">Neda Bernasconi</a></span>, <span >
+      <a href="/blog/author/boris-bernhardt/">Boris Bernhardt</a></span>, <span >
+      <a href="/blog/author/karen-blackmon/">Karen Blackmon</a></span>, <span >
+      <a href="/blog/author/maria-eugenia-caligiuri/">Maria Eugenia Caligiuri</a></span>, <span >
+      <a href="/blog/author/fernando-cendes/">Fernando Cendes</a></span>, <span >
+      <a href="/blog/author/luis-concha/">Luis Concha</a></span>, <span >
+      <a href="/blog/author/patricia-m.-desmond/">Patricia M. Desmond</a></span>, <span >
+      <a href="/blog/author/orrin-devinsky/">Orrin Devinsky</a></span>, <span >
+      <a href="/blog/author/colin-p.-doherty/">Colin P. Doherty</a></span>, <span >
+      <a href="/blog/author/martin-domin/">Martin Domin</a></span>, <span >
+      <a href="/blog/author/john-s.-duncan/">John S. Duncan</a></span>, <span >
+      <a href="/blog/author/niels-k.-focke/">Niels K. Focke</a></span>, <span >
+      <a href="/blog/author/antonio-gambardella/">Antonio Gambardella</a></span>, <span >
+      <a href="/blog/author/bo-gong/">Bo Gong</a></span>, <span >
+      <a href="/blog/author/renzo-guerrini/">Renzo Guerrini</a></span>, <span >
+      <a href="/blog/author/sean-n.-hatton/">Sean N. Hatton</a></span>, <span >
+      <a href="/blog/author/reetta-kalviainen/">Reetta Kälviäinen</a></span>, <span >
+      <a href="/blog/author/simon-s.-keller/">Simon S. Keller</a></span>, <span >
+      <a href="/blog/author/peter-kochunov/">Peter Kochunov</a></span>, <span >
+      <a href="/blog/author/raviteja-kotikalapudi/">Raviteja Kotikalapudi</a></span>, <span >
+      <a href="/blog/author/barbara-a.-k.-kreilkamp/">Barbara A. K. Kreilkamp</a></span>, <span >
+      <a href="/blog/author/angelo-labate/">Angelo Labate</a></span>, <span >
+      <a href="/blog/author/soenke-langner/">Soenke Langner</a></span>, <span >
+      <a href="/blog/author/sara-lariviere/">Sara Larivière</a></span>, <span >
+      <a href="/blog/author/matteo-lenge/">Matteo Lenge</a></span>, <span >
+      <a href="/blog/author/elaine-lui/">Elaine Lui</a></span>, <span >
+      <a href="/blog/author/pascal-martin/">Pascal Martin</a></span>, <span >
+      <a href="/blog/author/mario-mascalchi/">Mario Mascalchi</a></span>, <span >
+      <a href="/blog/author/stefano-meletti/">Stefano Meletti</a></span>, <span >
+      <a href="/blog/author/terence-j.-obrien/">Terence J. O&#39;Brien</a></span>, <span >
+      <a href="/blog/author/heath-r.-pardoe/">Heath R. Pardoe</a></span>, <span >
+      <a href="/blog/author/jose-c.-pariente/">Jose C. Pariente</a></span>, <span >
+      <a href="/blog/author/jun-xian-rao/">Jun Xian Rao</a></span>, <span >
+      <a href="/blog/author/mark-p.-richardson/">Mark P. Richardson</a></span>, <span >
+      <a href="/blog/author/raul-rodriguez-cruces/">Raul Rodriguez-Cruces</a></span>, <span >
+      <a href="/blog/author/theodor-ruber/">Theodor Rüber</a></span>, <span >
+      <a href="/blog/author/ben-sinclair/">Ben Sinclair</a></span>, <span >
+      <a href="/blog/author/hamid-soltanian-zadeh/">Hamid Soltanian-Zadeh</a></span>, <span >
+      <a href="/blog/author/dan-j.-stein/">Dan J. Stein</a></span>, <span >
+      <a href="/blog/author/pasquale-striano/">Pasquale Striano</a></span>, <span >
+      <a href="/blog/author/peter-n.-taylor/">Peter N. Taylor</a></span>, <span >
+      <a href="/blog/author/rhys-h.-thomas/">Rhys H. Thomas</a></span>, <span >
+      <a href="/blog/author/anna-elisabetta-vaudano/">Anna Elisabetta Vaudano</a></span>, <span >
+      <a href="/blog/author/lucy-vivash/">Lucy Vivash</a></span>, <span >
+      <a href="/blog/author/felix-von-podewills/">Felix von Podewills</a></span>, <span >
+      <a href="/blog/author/sjoerd-b.-vos/">Sjoerd B. Vos</a></span>, <span >
+      <a href="/blog/author/bernd-weber/">Bernd Weber</a></span>, <span >
+      <a href="/blog/author/yi-yao/">Yi Yao</a></span>, <span >
+      <a href="/blog/author/clarissa-lin-yasuda/">Clarissa Lin Yasuda</a></span>, <span >
+      <a href="/blog/author/junsong-zhang/">Junsong Zhang</a></span>, <span >
+      <a href="/blog/author/paul-m.-thompson/">Paul M. Thompson</a></span>, <span >
+      <a href="/blog/author/sanjay-m.-sisodiya/">Sanjay M. Sisodiya</a></span>, <span >
+      <a href="/blog/author/carrie-r.-mcdonald/">Carrie R. McDonald</a></span>, <span >
+      <a href="/blog/author/leonardo-bonilha/">Leonardo Bonilha</a></span>, <span >
+      <a href="/blog/author/enigma-epilepsy-working-group/">ENIGMA-Epilepsy Working Group</a></span>
+  </div>
+  
+  
+
+  
+  <span class="article-date">
+    
+    
+      
+    
+    January 2021
+  </span>
+  
+
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+</div>
+
+    
+
+
+
+
+<div class="btn-links mb-3">
+  
+  
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<a href="#" class="btn btn-outline-primary btn-page-header js-cite-modal"
+        data-filename="/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/cite.bib">
+  Citar
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a class="btn btn-outline-primary btn-page-header" href="https://doi.org/10.1016/j.nicl.2021.102765" target="_blank" rel="noopener">
+  DOI
+</a>
+
+
+
+</div>
+
+
+  
+</div>
+
+
+
+  <div class="article-container">
+
+    
+    <h3>Resumen</h3>
+    <p class="pub-abstract">Artificial intelligence has recently gained popularity across different medical fields to aid in the detection of diseases based on pathology samples or medical imaging findings. Brain magnetic resonance imaging (MRI) is a key assessment tool for patients with temporal lobe epilepsy (TLE). The role of machine learning and artificial intelligence to increase detection of brain abnormalities in TLE remains inconclusive. We used support vector machine (SV) and deep learning (DL) models based on region of interest (ROI-based) structural (n~=~336) and diffusion (n~=~863) brain MRI data from patients with TLE with (&quot;lesional&quot;) and without (&quot;non-lesional&quot;) radiographic features suggestive of underlying hippocampal sclerosis from the multinational (multi-center) ENIGMA-Epilepsy consortium. Our data showed that models to identify TLE performed better or similar (68-75%) compared to models to lateralize the side of TLE (56-73%, except structural-based) based on diffusion data with the opposite pattern seen for structural data (67-75% to diagnose vs. 83% to lateralize). In other aspects, structural and diffusion-based models showed similar classification accuracies. Our classification models for patients with hippocampal sclerosis were more accurate (68-76%) than models that stratified non-lesional patients (53-62%). Overall, SV and DL models performed similarly with several instances in which SV mildly outperformed DL. We discuss the relative performance of these models with ROI-level data and the implications for future applications of machine learning and artificial intelligence in epilepsy care.</p>
+    
+
+    
+    
+    <div class="row">
+      <div class="col-md-1"></div>
+      <div class="col-md-10">
+        <div class="row">
+          <div class="col-12 col-md-3 pub-row-heading">Tipo</div>
+          <div class="col-12 col-md-9">
+            <a href="/blog/publication/#2">
+              Artículo de revista
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-1"></div>
+    </div>
+    <div class="d-md-none space-below"></div>
+    
+
+    
+    <div class="row">
+      <div class="col-md-1"></div>
+      <div class="col-md-10">
+        <div class="row">
+          <div class="col-12 col-md-3 pub-row-heading">Publicación</div>
+          <div class="col-12 col-md-9"><em>NeuroImage. Clinical</em></div>
+        </div>
+      </div>
+      <div class="col-md-1"></div>
+    </div>
+    <div class="d-md-none space-below"></div>
+    
+
+    <div class="space-below"></div>
+
+    <div class="article-style"></div>
+
+    
+
+
+
+
+<div class="article-tags">
+  
+  <a class="badge badge-light" href="/tag/artificial-inteligence/">&#34;artificial inteligence&#34;</a>
+  
+  <a class="badge badge-light" href="/tag/artificial-intelligence/">&#34;artificial intelligence&#34;</a>
+  
+  <a class="badge badge-light" href="/tag/brain/">&#34;brain&#34;</a>
+  
+  <a class="badge badge-light" href="/tag/epilepsy/">Epilepsy</a>
+  
+  <a class="badge badge-light" href="/tag/epilepsy-temporal-lobe/">&#34;epilepsy; temporal lobe&#34;</a>
+  
+  <a class="badge badge-light" href="/tag/hippocampus/">&#34;hippocampus&#34;</a>
+  
+  <a class="badge badge-light" href="/tag/humans/">Humans</a>
+  
+  <a class="badge badge-light" href="/tag/machine-learning/">&#34;machine learning&#34;</a>
+  
+  <a class="badge badge-light" href="/tag/magnetic-resonance-imaging/">Magnetic resonance imaging</a>
+  
+  <a class="badge badge-light" href="/tag/sclerosis/">&#34;sclerosis&#34;</a>
+  
+  <a class="badge badge-light" href="/tag/support-vector-machine/">&#34;support vector machine&#34;</a>
+  
+  <a class="badge badge-light" href="/tag/temporal-lobe-epilepsy/">&#34;temporal lobe epilepsy&#34;</a>
+  
+</div>
+
+
+
+<div class="share-box" aria-hidden="true">
+  <ul class="share">
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="https://twitter.com/intent/tweet?url=http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/&amp;text=Artificial%20Intelligence%20for%20Classification%20of%20Temporal%20Lobe%20Epilepsy%20with%20ROI-Level%20MRI%20Data:%20A%20Worldwide%20ENIGMA-Epilepsy%20Study" target="_blank" rel="noopener" class="share-btn-twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="https://www.facebook.com/sharer.php?u=http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/&amp;t=Artificial%20Intelligence%20for%20Classification%20of%20Temporal%20Lobe%20Epilepsy%20with%20ROI-Level%20MRI%20Data:%20A%20Worldwide%20ENIGMA-Epilepsy%20Study" target="_blank" rel="noopener" class="share-btn-facebook">
+          <i class="fab fa-facebook"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="mailto:?subject=Artificial%20Intelligence%20for%20Classification%20of%20Temporal%20Lobe%20Epilepsy%20with%20ROI-Level%20MRI%20Data:%20A%20Worldwide%20ENIGMA-Epilepsy%20Study&amp;body=http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/" target="_blank" rel="noopener" class="share-btn-email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="https://www.linkedin.com/shareArticle?url=http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/&amp;title=Artificial%20Intelligence%20for%20Classification%20of%20Temporal%20Lobe%20Epilepsy%20with%20ROI-Level%20MRI%20Data:%20A%20Worldwide%20ENIGMA-Epilepsy%20Study" target="_blank" rel="noopener" class="share-btn-linkedin">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="whatsapp://send?text=Artificial%20Intelligence%20for%20Classification%20of%20Temporal%20Lobe%20Epilepsy%20with%20ROI-Level%20MRI%20Data:%20A%20Worldwide%20ENIGMA-Epilepsy%20Study%20http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/" target="_blank" rel="noopener" class="share-btn-whatsapp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </li>
+    
+      
+      
+      
+        
+      
+      
+      
+      <li>
+        <a href="https://service.weibo.com/share/share.php?url=http://www.lanirem.inb.unam.mx/blog/publication/gleichgerrcht-artificial-intelligence-classification-2021-a/&amp;title=Artificial%20Intelligence%20for%20Classification%20of%20Temporal%20Lobe%20Epilepsy%20with%20ROI-Level%20MRI%20Data:%20A%20Worldwide%20ENIGMA-Epilepsy%20Study" target="_blank" rel="noopener" class="share-btn-weibo">
+          <i class="fab fa-weibo"></i>
+        </a>
+      </li>
+    
+  </ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+    
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <div class="article-widget content-widget-hr">
+    <h3>Relacionado</h3>
+    <ul>
+      
+      <li><a href="/blog/publication/reyes-aguilar-quantitative-metaanalysis-neuroimaging-2018-a/">A Quantitative Meta-Analysis of Neuroimaging Studies of Pragmatic Language Comprehension: In Search of a Universal Neural Substrate</a></li>
+      
+      <li><a href="/blog/publication/martinez-time-varying-networks-2021/">The Time Varying Networks of the Interoceptive Attention and Rest</a></li>
+      
+      <li><a href="/blog/publication/velazquez-cortical-thickness-estimation-2021/">Cortical Thickness Estimation: A Comparison of FreeSurfer and Three Voxel-Based Methods in a Test-Retest Analysis and a Clinical Application</a></li>
+      
+      <li><a href="/blog/publication/poirier-mri-scientific-value-2021/">Beyond MRI: On the Scientific Value of Combining Non-Human Primate Neuroimaging with Metadata</a></li>
+      
+      <li><a href="/blog/publication/licea-haquet-neural-substrate-speech-2021/">The Neural Substrate of Speech Act Recognition</a></li>
+      
+    </ul>
+  </div>
+  
+
+
+
+
+
+  </div>
+</div>
+  </div>
+
+  <div class="page-footer">
+    
+    
+    <div class="container">
+      <footer class="site-footer">
+  
+
+  <p class="powered-by">
+    © Lanirem
+  </p>
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    
+    
+    Published with
+    <a href="https://wowchemy.com/?utm_campaign=poweredby" target="_blank" rel="noopener">Wowchemy</a>  —
+    the free, <a href="https://github.com/wowchemy/wowchemy-hugo-modules" target="_blank" rel="noopener">
+    open source</a> website builder that empowers creators.
+    
+  </p>
+</footer>
+
+    </div>
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Citar</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copiar
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Descargar
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js" integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    <script src="/blog/js/_vendor/bootstrap.bundle.min.985585c354af7ef84e54cbf4016d1d64.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="../es/js/wowchemy.min.4caa948011428b0f65f72ddf90e9ec0c.js"></script>
+
+    
+
+
+
+
+
+
+</body>
+</html>
