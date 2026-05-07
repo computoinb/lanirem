@@ -539,8 +539,8 @@
         $preloader.delay( 350 ).fadeOut( 'slow' );
     });
 	$(document).on("click", "#whatsapp2", function () { window.open("https://wa.me/524422341148/?text=Hola vi su sitio en Google me interesa solicitar informes en el Laboratorio de Imagenología") }), 
-	$(document).on("click", "#telefono", function () { window.open("tel:4422341148") }),
-	$(document).on("click", "#ubicacion", function () { window.open("https://www.google.com/maps/dir//U.N.A.M.+Campus+Juriquilla,+Campus+UNAM+3001,+76230+Juriquilla,+Qro./@20.7020844,-100.4462508,15z/data=!4m9!4m8!1m0!1m5!1m1!1s0x85d3575dc21331ff:0x918f2baf7024908e!2m2!1d-100.4462508!2d20.7020844!3e0") }),  
+	$(document).on("click", ".telefono", function () { window.open("tel:4422341148") }),
+	$(document).on("click", ".ubicacion", function () { window.open("https://www.google.com/maps/dir//U.N.A.M.+Campus+Juriquilla,+Campus+UNAM+3001,+76230+Juriquilla,+Qro./@20.7020844,-100.4462508,15z/data=!4m9!4m8!1m0!1m5!1m1!1s0x85d3575dc21331ff:0x918f2baf7024908e!2m2!1d-100.4462508!2d20.7020844!3e0") }),
 	$(document).on("click", "#facebook", function () { window.open("") }), 
 	$(document).on("click", "#instagram", function () { window.open("") }), 
-	$(document).on("click", "#correo", function () { window.open("mailto:lanirem@inb.unam.mx") })
+	$(document).on("click", ".correo", function () { window.open("mailto:lanirem@inb.unam.mx") })
