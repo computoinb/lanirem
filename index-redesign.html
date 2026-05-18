@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LANIREM — Laboratorio Nacional de Imagenología por Resonancia Magnética</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #000000;
+      --white:    #FFFFFF;
+      --gray-50:  #F9F9F9;
+      --gray-100: #F4F4F4;
+      --gray-200: #E0E0E0;
+      --gray-400: #999999;
+      --gray-600: #666666;
+      --gray-800: #333333;
+      --border:   1px solid #E0E0E0;
+      --font:     'Inter', system-ui, sans-serif;
+      --max:      1280px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .btn-solid  { background: var(--black); color: var(--white); border-color: var(--black); }
+    .btn-solid:hover  { background: var(--gray-800); border-color: var(--gray-800); }
+    .btn-outline { background: transparent; color: var(--black); border-color: var(--black); }
+    .btn-outline:hover { background: var(--black); color: var(--white); }
+    .btn-white  { background: var(--white); color: var(--black); border-color: var(--white); }
+    .btn-white:hover  { background: var(--gray-100); }
+    .btn-outline-white { background: transparent; color: var(--white); border-color: rgba(255,255,255,.35); }
+    .btn-outline-white:hover { border-color: var(--white); }
+    .btn-lg { padding: 15px 36px; font-size: 13px; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announcement {
+      background: var(--black);
+      color: #888;
+      text-align: center;
+      padding: 9px 48px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .announcement a { color: #aaa; }
+    .announcement a:hover { color: var(--white); }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--white);
+      border-bottom: var(--border);
+      height: 64px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 40px;
+    }
+
+    .logo {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+    .logo em { font-style: normal; font-weight: 300; color: var(--gray-400); }
+
+    nav { display: flex; gap: 28px; align-items: center; }
+
+    nav > a, .nav-item > a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+    nav > a:hover, .nav-item > a:hover { color: var(--black); }
+
+    .nav-item { position: relative; }
+    .nav-item:hover .sub-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    .sub-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 0;
+      background: var(--white);
+      border: var(--border);
+      min-width: 210px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: all 0.18s;
+    }
+    .sub-menu a {
+      display: block;
+      padding: 11px 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-800);
+      letter-spacing: 0.02em;
+      text-transform: none;
+      border-bottom: var(--border);
+      transition: background 0.12s;
+    }
+    .sub-menu a:last-child { border-bottom: none; }
+    .sub-menu a:hover { background: var(--gray-50); color: var(--black); }
+
+    .header-actions { display: flex; gap: 12px; flex-shrink: 0; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 64px - 38px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: var(--border);
+    }
+
+    .hero-content {
+      padding: 96px 48px 96px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 36px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gray-200);
+    }
+
+    .hero-title {
+      font-size: clamp(52px, 6.5vw, 96px);
+      font-weight: 900;
+      line-height: 0.93;
+      letter-spacing: -0.05em;
+      color: var(--black);
+      margin-bottom: 36px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--gray-600);
+      line-height: 1.75;
+      max-width: 400px;
+      margin-bottom: 52px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; align-items: center; }
+
+    .hero-media {
+      background: var(--gray-100);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-media-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      color: var(--gray-400);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: var(--border);
+    }
+
+    .hero-media-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      height: 100px;
+    }
+
+    .hero-strip-item {
+      background: var(--gray-100);
+      border-right: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px;
+    }
+    .hero-strip-item:last-child { border-right: none; }
+
+    .strip-number {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--black);
+      line-height: 1;
+    }
+    .strip-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      text-align: center;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      overflow: hidden;
+      border-bottom: var(--border);
+      background: var(--gray-50);
+      padding: 14px 0;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 22s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      padding: 0 48px;
+    }
+    .ticker-item::after {
+      content: '·';
+      color: var(--gray-200);
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION HELPERS ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(32px, 4vw, 54px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: var(--black);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+    .section-link {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--black);
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 2px;
+      transition: gap 0.15s;
+      white-space: nowrap;
+    }
+    .section-link:hover { opacity: 0.7; }
+
+    /* ── BENTO GRID / SERVICES ── */
+    .services-section {
+      padding: 112px 0;
+      border-bottom: var(--border);
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border: var(--border);
+    }
+
+    .bc { /* bento cell */
+      border-right: var(--border);
+      border-bottom: var(--border);
+      padding: 40px 36px;
+      transition: background 0.16s;
+    }
+    .bc:hover { background: var(--gray-50); }
+    .bc.s8  { grid-column: span 8; }
+    .bc.s4  { grid-column: span 4; }
+    .bc.s4.last-col { border-right: none; }
+    .bc.s4.alone { grid-column: span 4; }
+    .bc.s6  { grid-column: span 6; }
+    .bc.s12 { grid-column: span 12; border-right: none; }
+    .bc.no-bottom { border-bottom: none; }
+    .bc.no-right  { border-right: none; }
+
+    .bc-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-200);
+      margin-bottom: 24px;
+    }
+
+    .bc-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--black);
+      margin-bottom: 24px;
+    }
+
+    .bc-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+
+    .bc-text {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    .bc-thumb {
+      margin-top: 28px;
+      aspect-ratio: 16/7;
+      background: var(--gray-100);
+      border: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-400);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* big feature card inside bento */
+    .bc-feature {
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bc-feature:hover { background: var(--gray-800); }
+    .bc-feature .bc-title { color: var(--white); font-size: 26px; }
+    .bc-feature .bc-text  { color: #888; }
+    .bc-feature .bc-num   { color: #333; }
+
+    /* ── ABOUT ── */
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: var(--border);
+    }
+
+    .about-media {
+      background: var(--gray-100);
+      border-right: var(--border);
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      color: var(--gray-400);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .about-content-wrap {
+      padding: 96px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-text {
+      font-size: 16px;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin: 28px 0 40px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      border: var(--border);
+      margin-bottom: 40px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-800);
+      line-height: 1.5;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-icon { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── EQUIPMENT ── */
+    .equipment-section {
+      padding: 112px 0;
+      border-bottom: var(--border);
+      background: var(--gray-50);
+    }
+
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: var(--border);
+    }
+
+    .eq-card {
+      padding: 48px 40px;
+      border-right: var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .eq-card:last-child { border-right: none; }
+
+    .eq-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border: var(--border);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      background: var(--white);
+      align-self: flex-start;
+    }
+
+    .eq-number {
+      font-size: 88px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+      color: var(--black);
+    }
+    .eq-number sup {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      vertical-align: super;
+    }
+
+    .eq-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .eq-desc {
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    /* ── PARTNERS ── */
+    .partners-section {
+      border-bottom: var(--border);
+    }
+
+    .partners-row {
+      display: flex;
+      border-left: var(--border);
+    }
+
+    .partners-tag {
+      padding: 30px 40px;
+      border-right: var(--border);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+
+    .partners-logos {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 30px 48px;
+      gap: 40px;
+      border-right: var(--border);
+    }
+
+    .partner-item {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+    .partner-item:hover { color: var(--black); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--black);
+      padding: 96px 0;
+      border-bottom: var(--border);
+    }
+
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .cta-heading {
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--white);
+      max-width: 580px;
+    }
+
+    .cta-actions { display: flex; gap: 12px; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0A0A0A;
+      color: var(--white);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .footer-col {
+      padding: 64px 40px;
+      border-right: 1px solid #1a1a1a;
+    }
+    .footer-col:first-child { padding-left: 48px; }
+    .footer-col:last-child  { border-right: none; }
+
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #777;
+      line-height: 1.5;
+    }
+    .footer-contact-row svg { flex-shrink: 0; margin-top: 2px; }
+
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: #666;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 48px;
+    }
+    .footer-copy { font-size: 12px; color: #444; }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 12px; color: #444; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--white); }
+
+    /* ── ICON PLACEHOLDER ── */
+    .img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--gray-400);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── ANNOUNCEMENT BAR ── -->
+<div class="announcement">
+  Campus Juriquilla · UNAM &nbsp;·&nbsp;
+  <a href="tel:4422341148">442-234-1148</a> &nbsp;·&nbsp;
+  <a href="mailto:lanirem@inb.unam.mx">lanirem@inb.unam.mx</a>
+</div>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">LANI<em>REM</em></a>
+
+      <nav>
+        <div class="nav-item">
+          <a href="nosotros.html">Nosotros</a>
+          <div class="sub-menu">
+            <a href="nosotros.html">Quiénes somos</a>
+            <a href="blog/publication/index.html">Publicaciones</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="nuestros-servicios.html">Servicios</a>
+          <div class="sub-menu">
+            <a href="nuestros-servicios.html">Nuestros servicios</a>
+            <a href="infraestructura.html">Infraestructura</a>
+            <a href="nuestros-usuarios.html">Nuestros usuarios</a>
+            <a href="analisis-de-imagen.html">Análisis de imagen</a>
+            <a href="costos.html">Costos</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="curso-fmri.html">Enseñanza</a>
+          <div class="sub-menu">
+            <a href="curso-fmri.html">Curso FMRI</a>
+            <a href="red-lanirem.html">Red LANIREM</a>
+          </div>
+        </div>
+        <a href="http://www.resonancia.inb.unam.mx/" target="_blank">Estudios clínicos</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contacto.html" class="btn btn-outline">Contacto</a>
+        <a href="informacion-para-investigacion.html" class="btn btn-solid">Solicitar servicio</a>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+
+  <div class="hero-content container" style="max-width:none;">
+    <div class="eyebrow">Laboratorio Nacional · UNAM</div>
+    <h1 class="hero-title">Alta<br>Tecnología<br>en RM</h1>
+    <p class="hero-sub">El laboratorio más completo de México para estudios científicos por resonancia magnética. Dos equipos de 3 Tesla y uno de 7 Tesla.</p>
+    <div class="hero-actions">
+      <a href="nuestros-servicios.html" class="btn btn-solid btn-lg">Ver servicios</a>
+      <a href="nosotros.html" class="btn btn-outline btn-lg">Conócenos</a>
+    </div>
+  </div>
+
+  <div class="hero-media">
+    <div class="hero-media-main">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+        <rect x="6" y="6" width="44" height="44"/>
+        <circle cx="28" cy="28" r="12"/>
+        <line x1="28" y1="6" x2="28" y2="16"/>
+        <line x1="28" y1="40" x2="28" y2="50"/>
+        <line x1="6" y1="28" x2="16" y2="28"/>
+        <line x1="40" y1="28" x2="50" y2="28"/>
+      </svg>
+      <span>Fotografía del laboratorio</span>
+    </div>
+    <div class="hero-media-strip">
+      <div class="hero-strip-item">
+        <div class="strip-number">3</div>
+        <div class="strip-label">Resonadores</div>
+      </div>
+      <div class="hero-strip-item">
+        <div class="strip-number">7T</div>
+        <div class="strip-label">Máx. resolución</div>
+      </div>
+      <div class="hero-strip-item" style="border-right:none;">
+        <div class="strip-number">70μ</div>
+        <div class="strip-label">Resolución anatómica</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Imagenología por resonancia magnética</span>
+    <span class="ticker-item">Estudios no invasivos</span>
+    <span class="ticker-item">Resolución de hasta 70 micras</span>
+    <span class="ticker-item">3 Tesla · 7 Tesla</span>
+    <span class="ticker-item">Humanos · Primates · Roedores</span>
+    <span class="ticker-item">Campus Juriquilla UNAM</span>
+    <span class="ticker-item">INB · CIMAT · Secihti</span>
+    <span class="ticker-item">Imagenología por resonancia magnética</span>
+    <span class="ticker-item">Estudios no invasivos</span>
+    <span class="ticker-item">Resolución de hasta 70 micras</span>
+    <span class="ticker-item">3 Tesla · 7 Tesla</span>
+    <span class="ticker-item">Humanos · Primates · Roedores</span>
+    <span class="ticker-item">Campus Juriquilla UNAM</span>
+    <span class="ticker-item">INB · CIMAT · Secihti</span>
+  </div>
+</div>
+
+<!-- ── SERVICES / BENTO ── -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Lo que ofrecemos</div>
+        <h2 class="section-title">Nuestros<br>servicios</h2>
+      </div>
+      <a href="nuestros-servicios.html" class="section-link">Ver todos →</a>
+    </div>
+
+    <div class="bento">
+
+      <!-- Fila 1 -->
+      <div class="bc s8">
+        <div class="bc-num">01</div>
+        <svg class="bc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="20" cy="20" rx="10" ry="14"/>
+          <line x1="6" y1="20" x2="34" y2="20"/>
+          <path d="M10 13c3.5 2 6 3 10 3s6.5-1 10-3"/>
+          <path d="M10 27c3.5-2 6-3 10-3s6.5 1 10 3"/>
+        </svg>
+        <div class="bc-title">Imágenes Anatómicas de Alta Resolución</div>
+        <div class="bc-text">Hasta 70 micras de resolución en imágenes de roedores vivos. Ideales para estudios longitudinales no invasivos sin sacrificio de los animales de estudio.</div>
+        <div class="bc-thumb">Placeholder — imagen de servicio</div>
+      </div>
+
+      <div class="bc s4 bc-feature last-col">
+        <div class="bc-num">02</div>
+        <svg class="bc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#555;">
+          <circle cx="20" cy="20" r="12"/>
+          <line x1="20" y1="8" x2="20" y2="32"/>
+          <line x1="8" y1="20" x2="32" y2="20"/>
+          <circle cx="20" cy="20" r="5"/>
+        </svg>
+        <div class="bc-title">Imágenes Funcionales (fMRI)</div>
+        <div class="bc-text">Adquisición durante tareas cognitivas y en estado de reposo. Humanos y primates no humanos.</div>
+      </div>
+
+      <!-- Fila 2 -->
+      <div class="bc s4 no-bottom">
+        <div class="bc-num">03</div>
+        <svg class="bc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10" cy="30" r="2" fill="currentColor"/>
+          <circle cx="20" cy="10" r="2" fill="currentColor"/>
+          <circle cx="30" cy="30" r="2" fill="currentColor"/>
+          <line x1="10" y1="30" x2="20" y2="10"/>
+          <line x1="20" y1="10" x2="30" y2="30"/>
+          <line x1="14" y1="22" x2="26" y2="22"/>
+        </svg>
+        <div class="bc-title">Difusión y Tractografía</div>
+        <div class="bc-text">Mapeo de haces de fibras nerviosas con imágenes sensibles a difusión de alta resolución.</div>
+      </div>
+
+      <div class="bc s4 no-bottom">
+        <div class="bc-num">04</div>
+        <svg class="bc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="10" width="28" height="22" rx="1"/>
+          <line x1="14" y1="10" x2="14" y2="6"/>
+          <line x1="26" y1="10" x2="26" y2="6"/>
+          <line x1="12" y1="20" x2="16" y2="20"/>
+          <line x1="20" y1="20" x2="28" y2="20"/>
+          <line x1="12" y1="26" x2="28" y2="26"/>
+        </svg>
+        <div class="bc-title">Imágenes Especializadas</div>
+        <div class="bc-text">Cerebro y cuerpo completo. Primates no humanos y diversas especies de laboratorio.</div>
+      </div>
+
+      <div class="bc s4 no-right no-bottom">
+        <div class="bc-num">05</div>
+        <svg class="bc-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6,32 16,20 24,26 34,10"/>
+          <circle cx="6"  cy="32" r="2" fill="currentColor"/>
+          <circle cx="34" cy="10" r="2" fill="currentColor"/>
+        </svg>
+        <div class="bc-title">Análisis de Imagen</div>
+        <div class="bc-text">Procesamiento y análisis cuantitativo de imágenes de resonancia magnética. Morfometría y conectividad.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about-section">
+
+  <div class="about-media">
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+      <rect x="4" y="4" width="48" height="48"/>
+      <circle cx="28" cy="22" r="10"/>
+      <path d="M8 52c0-11 9-20 20-20s20 9 20 20"/>
+    </svg>
+    <span>Fotografía del equipo</span>
+  </div>
+
+  <div class="about-content-wrap">
+    <div class="section-label">Quiénes somos</div>
+    <h2 class="section-title" style="margin-bottom:0;">El más avanzado<br>del país</h2>
+    <p class="about-text">Formamos parte del Instituto de Neurobiología de la UNAM y el Centro de Investigación en Matemáticas. Creados con el apoyo del Programa de Laboratorios Nacionales del CONACyT (ahora Secihti). Estamos en el Campus Juriquilla de la UNAM.</p>
+    <ul class="checklist">
+      <li>
+        <svg class="check-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="3,9 7,13 15,5"/></svg>
+        Único sitio en México con dos resonadores de 3 Teslas para estudios científicos.
+      </li>
+      <li>
+        <svg class="check-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="3,9 7,13 15,5"/></svg>
+        Técnica no invasiva — los animales de estudio no requieren ser sacrificados.
+      </li>
+      <li>
+        <svg class="check-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="3,9 7,13 15,5"/></svg>
+        Imagenología desde pequeñas especies hasta el humano completo.
+      </li>
+    </ul>
+    <a href="nosotros.html" class="btn btn-solid">Conocer más →</a>
+  </div>
+
+</section>
+
+<!-- ── EQUIPMENT ── -->
+<section class="equipment-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Infraestructura</div>
+        <h2 class="section-title">Tres resonadores,<br>un solo objetivo</h2>
+      </div>
+      <a href="infraestructura.html" class="section-link">Ver infraestructura →</a>
+    </div>
+
+    <div class="equipment-grid">
+
+      <div class="eq-card">
+        <span class="eq-badge">Resonador 01</span>
+        <div class="eq-number">3<sup>T</sup></div>
+        <div class="eq-name">Estudios en Humanos</div>
+        <div class="eq-desc">Resonador de 3 Teslas para estudios científicos en humanos y primates no humanos. Alta versatilidad de secuencias.</div>
+      </div>
+
+      <div class="eq-card">
+        <span class="eq-badge">Resonador 02</span>
+        <div class="eq-number">3<sup>T</sup></div>
+        <div class="eq-name">Capacidad Ampliada</div>
+        <div class="eq-desc">Segundo resonador de 3 Teslas que permite proyectos de gran escala y estudios longitudinales simultáneos.</div>
+      </div>
+
+      <div class="eq-card">
+        <span class="eq-badge">Resonador 03</span>
+        <div class="eq-number">7<sup>T</sup></div>
+        <div class="eq-name">Ultra Alta Resolución</div>
+        <div class="eq-desc">Resonador de 7 Teslas para roedores y pequeñas especies. Resolución de hasta 70 micras. Único en su categoría en México.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNERS ── -->
+<section class="partners-section">
+  <div class="container" style="padding:0;max-width:100%;">
+    <div class="partners-row" style="border-right:var(--border);">
+      <div class="partners-tag">Instituciones</div>
+      <div class="partners-logos">
+        <a href="https://www.unam.mx/" class="partner-item" target="_blank">UNAM</a>
+        <a href="http://www.inb.unam.mx/" class="partner-item" target="_blank">INB — Neurobiología</a>
+        <a href="https://www.cimat.mx/" class="partner-item" target="_blank">CIMAT</a>
+        <a href="https://www.conacyt.gob.mx/" class="partner-item" target="_blank">Secihti</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <p class="cta-heading">¿Quiere solicitar un estudio o conocer más sobre el laboratorio?</p>
+      <div class="cta-actions">
+        <a href="contacto.html" class="btn btn-white btn-lg">Contactarnos</a>
+        <a href="tel:4422341148" class="btn btn-outline-white btn-lg">442-234-1148</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid container" style="max-width:100%;padding:0;">
+    <div class="footer-col" style="padding-left:48px;">
+      <div class="footer-logo">LANIREM</div>
+      <p class="footer-tagline">Laboratorio Nacional de Imagenología por Resonancia Magnética. Instituto de Neurobiología, UNAM. Campus Juriquilla.</p>
+      <div class="footer-contact">
+        <div class="footer-contact-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Blvd. Juriquilla 3001, Campus Juriquilla, Querétaro, CP 76230
+        </div>
+        <div class="footer-contact-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+          442-234-1148
+        </div>
+        <div class="footer-contact-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          lanirem@inb.unam.mx
+        </div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Servicios</div>
+      <ul class="footer-links">
+        <li><a href="nuestros-servicios.html">Nuestros servicios</a></li>
+        <li><a href="infraestructura.html">Infraestructura</a></li>
+        <li><a href="nuestros-usuarios.html">Nuestros usuarios</a></li>
+        <li><a href="analisis-de-imagen.html">Análisis de imagen</a></li>
+        <li><a href="costos.html">Costos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Enseñanza</div>
+      <ul class="footer-links">
+        <li><a href="curso-fmri.html">Curso FMRI</a></li>
+        <li><a href="red-lanirem.html">Red LANIREM</a></li>
+        <li><a href="blog/publication/index.html">Publicaciones</a></li>
+        <li><a href="nosotros.html">Quiénes somos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="contacto.html">Contacto general</a></li>
+        <li><a href="informacion-para-investigacion.html">Información para investigación</a></li>
+        <li><a href="http://www.resonancia.inb.unam.mx/" target="_blank">Estudios clínicos</a></li>
+        <li><a href="sugerencias-y-quejas.html">Sugerencias y quejas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 LANIREM · Instituto de Neurobiología, UNAM. Todos los derechos reservados.</div>
+    <div class="footer-legal">
+      <a href="#">Aviso de privacidad</a>
+      <a href="sugerencias-y-quejas.html">Sugerencias</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
